@@ -1095,6 +1095,25 @@ main {
   gap: 6px;
 }
 
+.project-card.featured { grid-column: 1 / -1; }
+
+.project-card .pimg {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--card-edge);
+  display: block;
+}
+
+.project-card .plink {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  align-self: flex-start;
+}
+.project-card .plink:hover { text-decoration: underline; }
+
 /* ─── reading — bookshelf ───────────────────────────────────────────── */
 
 .reading {
