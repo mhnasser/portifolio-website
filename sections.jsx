@@ -129,13 +129,20 @@ function Projects({ t }) {
           ) : (
             <article key={i} className={"project-card" + (p.featured ? " featured" : "")}>
               {p.img && <img className="pimg" src={p.img} alt={p.imgAlt} loading="lazy" />}
-              <div className="pkind">{p.kind}</div>
-              <h3 className="ptitle">{p.title}</h3>
-              <p className="pdesc">{p.desc}</p>
-              <div className="ptags">
-                {p.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+              <div className="pbody">
+                <div className="pkind">{p.kind}</div>
+                <h3 className="ptitle">{p.title}</h3>
+                <p className="pdesc">{p.desc}</p>
+                <div className="ptags">
+                  {p.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                </div>
+                {p.url && <a className="plink" href={p.url} target="_blank" rel="noopener">{t.projects.repoLabel}</a>}
               </div>
-              {p.url && <a className="plink" href={p.url} target="_blank" rel="noopener">{t.projects.repoLabel}</a>}
+              {p.diagram && (
+                <a className="pdiagram" href={p.diagram} target="_blank" rel="noopener">
+                  <img src={p.diagram} alt={p.diagramAlt} loading="lazy" />
+                </a>
+              )}
             </article>
           )
         ))}
