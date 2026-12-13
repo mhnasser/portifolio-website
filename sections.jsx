@@ -123,11 +123,6 @@ function Projects({ t }) {
       </div>
       <div className="projects-grid">
         {t.projects.items.map((p, i) => (
-          p.placeholder ? (
-            <div key={i} className="project-card placeholder">
-              {t.projects.placeholder}
-            </div>
-          ) : (
             <article key={i} className={"project-card" + (p.featured ? " featured" : "") + (diagramOpen === i ? " show-diagram" : "")}>
               {diagramOpen === i ? (
                 <a className="pdiagram" href={p.diagram} target="_blank" rel="noopener">
@@ -159,7 +154,6 @@ function Projects({ t }) {
                 </button>
               )}
             </article>
-          )
         ))}
       </div>
     </section>

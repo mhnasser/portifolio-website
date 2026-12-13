@@ -1051,17 +1051,6 @@ main {
   box-shadow: var(--shadow-md);
 }
 
-.project-card.placeholder {
-  border-style: dashed;
-  background: transparent;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--ink-soft);
-  font-family: var(--font-serif);
-  font-style: italic;
-}
-
 .project-card .pkind {
   font-family: var(--font-mono);
   font-size: 10px;
