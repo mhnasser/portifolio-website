@@ -113,6 +113,7 @@ function Experience({ t }) {
 }
 
 function Projects({ t }) {
+  const [diagramOpen, setDiagramOpen] = React.useState(null);
   return (
     <section id="projects" className="section" data-screen-label="projects">
       <div className="section-head-center" style={{ textAlign: "center" }}>
@@ -127,21 +128,35 @@ function Projects({ t }) {
               {t.projects.placeholder}
             </div>
           ) : (
-            <article key={i} className={"project-card" + (p.featured ? " featured" : "")}>
-              {p.img && <img className="pimg" src={p.img} alt={p.imgAlt} loading="lazy" />}
-              <div className="pbody">
-                <div className="pkind">{p.kind}</div>
-                <h3 className="ptitle">{p.title}</h3>
-                <p className="pdesc">{p.desc}</p>
-                <div className="ptags">
-                  {p.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
-                </div>
-                {p.url && <a className="plink" href={p.url} target="_blank" rel="noopener">{t.projects.repoLabel}</a>}
-              </div>
-              {p.diagram && (
+            <article key={i} className={"project-card" + (p.featured ? " featured" : "") + (diagramOpen === i ? " show-diagram" : "")}>
+              {diagramOpen === i ? (
                 <a className="pdiagram" href={p.diagram} target="_blank" rel="noopener">
-                  <img src={p.diagram} alt={p.diagramAlt} loading="lazy" />
+                  <img src={p.diagram} alt={p.diagramAlt} />
                 </a>
+              ) : (
+                <>
+                  {p.img && <img className="pimg" src={p.img} alt={p.imgAlt} loading="lazy" />}
+                  <div className="pbody">
+                    <div className="pkind">{p.kind}</div>
+                    <h3 className="ptitle">{p.title}</h3>
+                    <p className="pdesc">{p.desc}</p>
+                    <div className="ptags">
+                      {p.tags.map((tag) => <span key={tag} className="tag">{tag}</span>)}
+                    </div>
+                    {p.url && <a className="plink" href={p.url} target="_blank" rel="noopener">{t.projects.repoLabel}</a>}
+                  </div>
+                </>
+              )}
+              {p.diagram && (
+                <button
+                  type="button"
+                  className="pnav"
+                  onClick={() => setDiagramOpen(diagramOpen === i ? null : i)}
+                  aria-label={diagramOpen === i ? t.projects.backLabel : t.projects.diagramLabel}
+                  title={diagramOpen === i ? t.projects.backLabel : t.projects.diagramLabel}
+                >
+                  {diagramOpen === i ? "←" : "→"}
+                </button>
               )}
             </article>
           )

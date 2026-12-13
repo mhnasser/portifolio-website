@@ -89,6 +89,8 @@ window.I18N = {
       sub: "Em breve. Estou organizando os melhores cases para colocar aqui.",
       placeholder: "Em construção — em breve.",
       repoLabel: "Ver no GitHub →",
+      diagramLabel: "Ver arquitetura",
+      backLabel: "Voltar ao projeto",
       items: [
         { kind: "IA PESSOAL · HARDWARE", title: "NeoSon", featured: true,
           desc: "Assistente pessoal de IA com corpo físico, em uso diário numa Raspberry Pi 5 com um notebook como nó de processamento. Conversa por voz (wake word \"Ei NeoSon\", Whisper e Piper com rosto animado na tela de 7\") e pelo WhatsApp, lê e gerencia agenda e e-mail do Outlook com aprovação concreta de cada ação, lembra conversas e fatos num grafo de conhecimento e evolui com skills versionadas e avaliadas por fixtures. Por baixo: Agent Loop próprio com limites de passos, tempo e tokens, Policy Engine, outbox transacional com worker e custo de cada execução registrado. Na foto, o NeoSon em repouso, com CPU e RAM no display do peito.",
@@ -263,6 +265,8 @@ window.I18N = {
       sub: "Coming soon. Curating the best cases to put here.",
       placeholder: "Under construction — soon.",
       repoLabel: "View on GitHub →",
+      diagramLabel: "View architecture",
+      backLabel: "Back to project",
       items: [
         { kind: "PERSONAL AI · HARDWARE", title: "NeoSon", featured: true,
           desc: "Personal AI assistant with a physical body, in daily use on a Raspberry Pi 5 with a laptop as a compute node. Talks by voice (\"Ei NeoSon\" wake word, Whisper and Piper, with an animated face on a 7\" screen) and over WhatsApp, reads and manages Outlook calendar and email with explicit approval of every action, remembers conversations and facts in a knowledge graph, and improves through versioned skills evaluated against fixtures. Under the hood: a custom Agent Loop with step, time and token limits, a Policy Engine, a transactional outbox with a worker, and per-run cost tracking. Pictured: NeoSon at rest, with CPU and RAM on its chest display.",

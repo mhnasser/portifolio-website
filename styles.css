@@ -1111,7 +1111,10 @@ main {
   flex-direction: column;
   gap: 14px;
 }
+.project-card.featured { position: relative; }
 .project-card.featured .pdiagram { grid-column: 1 / -1; }
+.project-card.featured > :not(.pnav) { animation: pswap .35s ease; }
+@keyframes pswap { from { opacity: 0; } }
 
 .project-card .pimg,
 .project-card .pdiagram img {
@@ -1122,8 +1125,38 @@ main {
 }
 .project-card .pdiagram { cursor: zoom-in; }
 
+/* carousel-style arrow on the card edge: right = show diagram, left = back */
+.project-card .pnav {
+  position: absolute;
+  top: 50%;
+  right: -22px;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--gold);
+  color: var(--card);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform .2s ease;
+}
+.project-card .pnav:hover { transform: translateY(-50%) scale(1.1); }
+.project-card .pnav:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.project-card.show-diagram .pnav { right: auto; left: -22px; }
+
 @media (max-width: 760px) {
   .project-card.featured { grid-template-columns: 1fr; }
+  /* no room outside the card on phones: arrow sits in the flow under the content */
+  .project-card .pnav,
+  .project-card .pnav:hover { position: static; transform: none; justify-self: end; }
+  .project-card.show-diagram .pnav { justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card.featured > :not(.pnav) { animation: none; }
 }
 
 .project-card .plink {
